@@ -1,0 +1,31 @@
+generator client {
+  provider = "prisma-client-js"
+}
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+model User {
+  id String @id @default(cuid())
+  telegramId String? @unique
+  displayName String?
+  createdAt DateTime @default(now())
+  words Word[]
+}
+model Word {
+  id String @id @default(cuid())
+  userId String
+  english String
+  uzbek String
+  example String?
+  status String @default("learning")
+  dueAt DateTime @default(now())
+  intervalDays Int @default(0)
+  repetitions Int @default(0)
+  easeFactor Float @default(2.5)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@index([userId, dueAt])
+  @@unique([userId, english])
+}
