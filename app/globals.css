@@ -4,7 +4,7 @@
 @tailwind utilities;
 :root{color-scheme:dark;--bg:#0c0d12;--panel:#151720;--line:#282b37;--muted:#9297a8;--text:#f5f6fb;--accent:#a78bfa;--mint:#71e0c0}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -15%,#292044 0%,transparent 42%),var(--bg);color:var(--text);font-family:'DM Sans',sans-serif}
-h1,h2,h3,.brand{font-family:Manrope,sans-serif}button,input,select{font:inherit}
+h1,h2,h3,.brand{font-family:Manrope,sans-serif}button,input,select,textarea{font:inherit}
 button{cursor:pointer}.app-shell{max-width:1240px;margin:auto;padding:28px 24px 80px}
 .topbar{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:36px}
 .brand{font-size:22px;font-weight:800;letter-spacing:-1px}.brand span{color:var(--accent)}
@@ -34,3 +34,22 @@ body:has([data-theme="light"]){background:radial-gradient(ellipse at 80% -15%,#e
 [data-theme="light"] .stat{background:#f7f7fb}
 [data-theme="light"] .field{background:#fff;color:#171923;border-color:#dfe1eb}
 [data-theme="light"] .secondary,[data-theme="light"] .pill{background:#f0eff6;color:#28243a;border-color:#dedbea}
+
+/* ===== QO'SHIMCHA (app/globals.css oxiriga qo'shing) ===== */
+.center{text-align:center}
+textarea.field{resize:vertical}
+.icon-btn{background:transparent;border:0;color:var(--muted);padding:6px;border-radius:8px}
+.icon-btn:hover{color:#f87171}
+.opt{display:block;width:100%;text-align:left;padding:13px 15px;border-radius:14px;border:1px solid #343747;background:#13151e;color:inherit;margin-bottom:8px}
+.opt.sel{border-color:var(--accent);background:#2a2447}
+.opt.ok{border-color:var(--mint);background:#1b3a33}
+.opt.bad{border-color:#f87171;background:#3a1b1b}
+.opt:disabled{cursor:default}
+.toast{position:fixed;bottom:105px;left:50%;transform:translateX(-50%);background:#27263a;color:#f5f6fb;padding:12px 18px;border-radius:14px;z-index:20;max-width:92vw;text-align:center}
+button:disabled{opacity:.5;cursor:not-allowed}
+[data-theme="light"] .modal{background:#fff;color:#171923;border-color:#dfe1eb}
+[data-theme="light"] .opt{background:#f7f7fb;border-color:#dfe1eb}
+[data-theme="light"] .opt.sel{background:#e9e3ff}
+[data-theme="light"] .opt.ok{background:#d9f5ec}
+[data-theme="light"] .opt.bad{background:#fde2e2}
+[data-theme="light"] .tag{background:#ece7ff;color:#5b3fd0}
