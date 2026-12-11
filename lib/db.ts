@@ -3,13 +3,15 @@ import Dexie, { type Table } from "dexie";
 export type VocabWord = {
   id: string; english: string; uzbek: string; example?: string;
   createdAt: string; dueAt: string; intervalDays: number; repetitions: number;
-  easeFactor: number; lastGrade?: string; source?: "manual" | "camera" | "import";
+  easeFactor: number; lastGrade?: string; lastReviewedAt?: string;
+  reviewDates?: string[]; source?: "manual" | "camera" | "import";
   /** Metod nomi -> foydalanuvchi yozgan eslatma (sinonim, assotsiatsiya va h.k.) */
   notes?: Record<string, string>;
   /** Mashqlarda necha marta xato qilingan (Error Review shu bilan ishlaydi) */
   wrong?: number;
 };
 export type Activity = { day: string; count: number };
+type LegacyActivity = { day?: string; date?: string; count?: number };
 
 class VocabDB extends Dexie {
   words!: Table<VocabWord, string>;
@@ -18,6 +20,16 @@ class VocabDB extends Dexie {
     super("xumovocab");
     this.version(1).stores({ words: "id, english, dueAt, createdAt" });
     this.version(2).stores({ words: "id, english, dueAt, createdAt", activity: "day" });
+    this.version(3).stores({ words: "id, english, dueAt, createdAt", activity: "day" }).upgrade(async tx => {
+      const activity = tx.table("activity");
+      const rows = await activity.toArray() as LegacyActivity[];
+      const normalized: Activity[] = rows.flatMap(row => {
+        const day = row.day ?? row.date;
+        return day ? [{ day, count: row.count ?? 0 }] : [];
+      });
+      await activity.clear();
+      await activity.bulkPut(normalized);
+    });
   }
 }
 export const db = new VocabDB();
@@ -30,7 +42,8 @@ export const uid = () =>
 export function makeWord(english: string, uzbek: string, source: VocabWord["source"] = "manual"): VocabWord {
   const now = new Date().toISOString();
   return { id: uid(), english: english.trim(), uzbek: uzbek.trim(),
-    createdAt: now, dueAt: now, intervalDays: 0, repetitions: 0, easeFactor: 2.5, source };
+    createdAt: now, dueAt: now, intervalDays: 0, repetitions: 0, easeFactor: 2.5,
+    reviewDates: [], source };
 }
 
 /** Dublikat bo'lsa false qaytaradi (katta-kichik harfga qaramaydi). */
